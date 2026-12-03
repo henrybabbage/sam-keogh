@@ -1,21 +1,20 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { SystemProperties, SystemStyleObject } from '../types/system';
 
-export type HstackProperties = {
-   justify?: PropertyValue<'justifyContent'>
-	gap?: PropertyValue<'gap'>
+export interface HstackProperties {
+  gap?: SystemProperties["gap"]
+  justify?: SystemProperties["justifyContent"]
 }
 
+type HstackRestStyles = Omit<SystemStyleObject, keyof HstackProperties>
 
-type HstackOptions = HstackProperties & Omit<SystemStyleObject, keyof HstackProperties >
+interface HstackStyles extends HstackProperties, HstackRestStyles {}
 
 interface HstackPatternFn {
-  (options?: HstackOptions): string
-  raw: (options: HstackOptions) => HstackOptions
+  (styles?: HstackStyles): string
+  raw: (styles?: HstackStyles) => SystemStyleObject
+  propKeys: Array<keyof HstackProperties>
 }
 
+export declare function hstackRaw(styles?: HstackStyles): SystemStyleObject;
 
 export declare const hstack: HstackPatternFn;

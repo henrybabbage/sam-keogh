@@ -44,3 +44,19 @@ Status values: TODO | IN PROGRESS | DONE | BLOCKED (with one-line reason) | REJE
 - Broad Next/Panda/Sanity major upgrades: deliberately excluded; Plan 002 only aligns the current Next 14 lint toolchain.
 - npm advisory findings: not evaluated because the external advisory request was blocked to avoid disclosing private dependency metadata.
 
+
+## Next 16 migration remediation (2026-12-03)
+
+These plans target commit `e8bff3c` **plus the existing uncommitted migration**. Plan 010 captures that working tree; compare its snapshot before executing any later plan. Do not discard concurrent work.
+
+| Plan | Title | Priority | Effort | Depends on | Status |
+|---|---|---|---|---|---|
+| [010](010-baseline-next-migration.md) | Capture the migration baseline | P1 | S | — | DONE |
+| [011](011-fix-studio-build.md) | Restore the embedded Studio production build | P1 | M | 010 | DONE |
+| [012](012-verify-sanity-images.md) | Validate responsive Sanity image migration | P1 | M | 010, 011 | DONE |
+| [013](013-remediate-dependency-audit.md) | Resolve high-severity dependency findings | P1 | M | 010; coordinate with 011 | BLOCKED (tar 8 incompatible with Sanity skills parent range) |
+| [014](014-verify-migration-release.md) | Verify the coordinated migration | P1 | M | 010–013 | BLOCKED (Plan 013 unresolved) |
+
+Plans 002 and 003 describe a Next 14 baseline and require reconciliation before execution. Plan 006 overlaps image verification and its Next Image assumptions are stale. Plan 008's proposed removal of DynamicImage and sanity-image is stale: the uncommitted migration now uses them. Do not execute those assumptions without re-auditing. The new plans do not supersede the independently urgent credential plan 001.
+
+The npm audit paths are CLI/build dependencies; production request reachability has not been established. Panda 2 migration is not assumed to be necessary for Next 16 and requires a separate compatibility decision after a stable baseline.

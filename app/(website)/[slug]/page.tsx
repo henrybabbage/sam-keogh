@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 // export const runtime = 'edge'
 
 type Props = {
-    params: { slug: string }
+    params: Promise<{ slug: string }>
 }
 
 export async function generateStaticParams() {
@@ -14,7 +14,8 @@ export async function generateStaticParams() {
 }
 
 export default async function ExhibitionSlugRoute({ params }: Props) {
-    const data = await getExhibitionBySlug(params.slug)
+    const { slug } = await params
+    const data = await getExhibitionBySlug(slug)
 
     if (!data) {
         notFound()

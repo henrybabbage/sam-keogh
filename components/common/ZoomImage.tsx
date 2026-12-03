@@ -1,8 +1,5 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import { client } from '@/sanity/lib/sanity.client'
 import { css } from '@/styled-system/css'
-import { useNextSanityImage } from 'next-sanity-image'
-import Image from 'next/image'
+import { DynamicImage } from './DynamicImage'
 import { ImageBoxProps } from './NextImage'
 
 export type ZoomModalProps = {
@@ -18,11 +15,9 @@ export default function ZoomImage({
     priority = true,
     fill = true,
     mode = 'contain',
-    open,
     setOpen,
     ratio
 }: ImageBoxProps & ZoomModalProps) {
-    const imageProps = useNextSanityImage(client, image)
     return (
         <div
             onClick={() => setOpen(false)}
@@ -32,17 +27,14 @@ export default function ZoomImage({
                 overflowY: 'auto'
             })}
         >
-            <Image
-                src={imageProps.src}
-                loader={imageProps.loader}
+            <DynamicImage
+                image={image}
                 alt={alt}
                 sizes={sizes}
                 fill={fill}
                 priority={priority}
-                style={{
-                    objectFit: `${mode}`,
-                    objectPosition: 'top'
-                }}
+                mode={mode}
+                position="top"
             />
         </div>
     )

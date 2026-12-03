@@ -1,20 +1,19 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { SystemProperties, SystemStyleObject } from '../types/system';
 
-export type CircleProperties = {
-   size?: PropertyValue<'width'>
+export interface CircleProperties {
+  size?: SystemProperties["width"]
 }
 
+type CircleRestStyles = Omit<SystemStyleObject, keyof CircleProperties>
 
-type CircleOptions = CircleProperties & Omit<SystemStyleObject, keyof CircleProperties >
+interface CircleStyles extends CircleProperties, CircleRestStyles {}
 
 interface CirclePatternFn {
-  (options?: CircleOptions): string
-  raw: (options: CircleOptions) => CircleOptions
+  (styles?: CircleStyles): string
+  raw: (styles?: CircleStyles) => SystemStyleObject
+  propKeys: Array<keyof CircleProperties>
 }
 
+export declare function circleRaw(styles?: CircleStyles): SystemStyleObject;
 
 export declare const circle: CirclePatternFn;

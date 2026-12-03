@@ -1,26 +1,25 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { SystemProperties, SystemStyleObject } from '../types/system';
 
-export type FlexProperties = {
-   align?: PropertyValue<'alignItems'>
-	justify?: PropertyValue<'justifyContent'>
-	direction?: PropertyValue<'flexDirection'>
-	wrap?: PropertyValue<'flexWrap'>
-	basis?: PropertyValue<'flexBasis'>
-	grow?: PropertyValue<'flexGrow'>
-	shrink?: PropertyValue<'flexShrink'>
+export interface FlexProperties {
+  align?: SystemProperties["alignItems"]
+  basis?: SystemProperties["flexBasis"]
+  direction?: SystemProperties["flexDirection"]
+  grow?: SystemProperties["flexGrow"]
+  justify?: SystemProperties["justifyContent"]
+  shrink?: SystemProperties["flexShrink"]
+  wrap?: SystemProperties["flexWrap"]
 }
 
+type FlexRestStyles = Omit<SystemStyleObject, keyof FlexProperties>
 
-type FlexOptions = FlexProperties & Omit<SystemStyleObject, keyof FlexProperties >
+interface FlexStyles extends FlexProperties, FlexRestStyles {}
 
 interface FlexPatternFn {
-  (options?: FlexOptions): string
-  raw: (options: FlexOptions) => FlexOptions
+  (styles?: FlexStyles): string
+  raw: (styles?: FlexStyles) => SystemStyleObject
+  propKeys: Array<keyof FlexProperties>
 }
 
+export declare function flexRaw(styles?: FlexStyles): SystemStyleObject;
 
 export declare const flex: FlexPatternFn;

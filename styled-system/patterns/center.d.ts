@@ -1,20 +1,19 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { ConditionalValue, SystemStyleObject } from '../types/system';
 
-export type CenterProperties = {
-   inline?: ConditionalValue<boolean>
+export interface CenterProperties {
+  inline?: ConditionalValue<boolean>
 }
 
+type CenterRestStyles = Omit<SystemStyleObject, keyof CenterProperties>
 
-type CenterOptions = CenterProperties & Omit<SystemStyleObject, keyof CenterProperties >
+interface CenterStyles extends CenterProperties, CenterRestStyles {}
 
 interface CenterPatternFn {
-  (options?: CenterOptions): string
-  raw: (options: CenterOptions) => CenterOptions
+  (styles?: CenterStyles): string
+  raw: (styles?: CenterStyles) => SystemStyleObject
+  propKeys: Array<keyof CenterProperties>
 }
 
+export declare function centerRaw(styles?: CenterStyles): SystemStyleObject;
 
 export declare const center: CenterPatternFn;

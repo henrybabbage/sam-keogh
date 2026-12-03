@@ -1,4 +1,6 @@
 {
   "https://themer.sanity.build/api/hues?primary=0026f5&positive=00cc00;400&caution=ffee0d;300": { "integrity": "sha512-n8afHelzoy7h1JqTjWDyR7wB0+/SvF76X4/IJPQPCOjXeE2Uaa+P3YSn6qHMn9qo7jgdFQF+66wsy/CuZ3I08g==", "contentType": "application/javascript; charset=utf-8" },
+  "https://design-system-static.sanity.io/InterVariable-latin-20260728.woff2": { "integrity": "sha512-zdnUOrh0kPETnlZGNsNr0XewKzFomnXUU8Bt9t8BcXYqOrwbY37c7fws/V7DheddwUgIu7/wLHIU59VMCBvXaw==", "contentType": "application/octet-stream" },
+  "https://design-system-static.sanity.io/InterVariable-Italic-latin-20260728.woff2": { "integrity": "sha512-M8DO/hd9xodSmkG6os+F3tric4Y2keZilKCLXQCdP9q2KqN2RAFqFtEDW7+yM9D3eDv+9hY+/QTThjXTs1aUAw==", "contentType": "application/octet-stream" },
   "version": 1
 }
