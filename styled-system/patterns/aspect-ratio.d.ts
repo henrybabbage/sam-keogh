@@ -1,20 +1,19 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { ConditionalValue, SystemStyleObject } from '../types/system';
 
-export type AspectRatioProperties = {
-   ratio?: ConditionalValue<number>
+export interface AspectRatioProperties {
+  ratio?: ConditionalValue<number>
 }
 
+type AspectRatioRestStyles = Omit<SystemStyleObject, keyof AspectRatioProperties | "aspectRatio">
 
-type AspectRatioOptions = AspectRatioProperties & Omit<SystemStyleObject, keyof AspectRatioProperties | 'aspectRatio'>
+interface AspectRatioStyles extends AspectRatioProperties, AspectRatioRestStyles {}
 
 interface AspectRatioPatternFn {
-  (options?: AspectRatioOptions): string
-  raw: (options: AspectRatioOptions) => AspectRatioOptions
+  (styles?: AspectRatioStyles): string
+  raw: (styles?: AspectRatioStyles) => SystemStyleObject
+  propKeys: Array<keyof AspectRatioProperties>
 }
 
+export declare function aspectRatioRaw(styles?: AspectRatioStyles): SystemStyleObject;
 
 export declare const aspectRatio: AspectRatioPatternFn;

@@ -1,20 +1,17 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { SystemStyleObject } from '../types/system';
 
-export type ContainerProperties = {
-   
-}
+export interface ContainerProperties {}
 
+type ContainerRestStyles = Omit<SystemStyleObject, keyof ContainerProperties>
 
-type ContainerOptions = ContainerProperties & Omit<SystemStyleObject, keyof ContainerProperties >
+interface ContainerStyles extends ContainerProperties, ContainerRestStyles {}
 
 interface ContainerPatternFn {
-  (options?: ContainerOptions): string
-  raw: (options: ContainerOptions) => ContainerOptions
+  (styles?: ContainerStyles): string
+  raw: (styles?: ContainerStyles) => SystemStyleObject
+  propKeys: Array<keyof ContainerProperties>
 }
 
+export declare function containerRaw(styles?: ContainerStyles): SystemStyleObject;
 
 export declare const container: ContainerPatternFn;

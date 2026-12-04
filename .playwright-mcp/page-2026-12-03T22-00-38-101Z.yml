@@ -1,0 +1,15 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - img "Sam Keogh, The Unicorn is Killed and Brought to the Castle Cartoon, 2023" [ref=e4]
+  - navigation [ref=e5]:
+    - generic [ref=e6]:
+      - link [ref=e7] [cursor=pointer]:
+        - /url: /work
+        - heading "Work" [level=2] [ref=e8]
+      - link [ref=e9] [cursor=pointer]:
+        - /url: /cv
+        - heading "CV" [level=2] [ref=e10]
+      - link [ref=e11] [cursor=pointer]:
+        - /url: /contact
+        - heading "Contact" [level=2] [ref=e12]
+  - alert [ref=e13]

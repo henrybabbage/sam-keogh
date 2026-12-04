@@ -1,12 +1,9 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 'use client'
 
-import { client } from '@/sanity/lib/sanity.client'
 import { css } from '@/styled-system/css'
+import { DynamicImage } from './DynamicImage'
 import { FigureProps } from '@/types'
 import { useMediaQuery } from '@/utils/useMediaQuery'
-import { useNextSanityImage } from 'next-sanity-image'
-import Image from 'next/image'
 import { useState } from 'react'
 import Modal from './Modal'
 import ZoomImage from './ZoomImage'
@@ -21,7 +18,6 @@ export type ImageBoxProps = {
     alt: string
     width?: number
     height?: number
-    sizes: string
     priority: boolean
     fill: boolean
     mode: 'contain' | 'cover'
@@ -32,14 +28,12 @@ export default function AspectImage({
     alt = '',
     width = 0,
     height = 0,
-    sizes = '100vw',
     priority = false,
     fill = false,
     mode = 'contain'
 }: ImageBoxProps) {
     const [open, setOpen] = useState(false)
 
-    const imageProps = useNextSanityImage(client, image)
 
     const ratioMultiplier = 1 / image.aspectRatio
     const landscape = ratioMultiplier < 1
@@ -53,6 +47,11 @@ export default function AspectImage({
     const mobilePortraitHeight = PORTRAIT_HEIGHT_MOBILE
     const calcMobilePortraitWidth = `calc((${mobilePortraitHeight})*(${1 / ratioMultiplier}))`
     const calcMobileLandscapeHeight = `calc((${mobileLandscapeWidth})*(${ratioMultiplier}))`
+
+    const sizes = landscape
+        ? `(min-width: 1025px) ${desktopLandscapeWidth}, ${mobileLandscapeWidth}`
+        : `(min-width: 1025px) min(66vw, calc(90vh * ${image.aspectRatio})), min(90vw, calc(90vh * ${image.aspectRatio}))`
+    const responsiveImageWidth = landscape ? 1900 : 1850
 
     const aspectRatioValuesDesktop = {
         width: landscape ? desktopLandscapeWidth : calcDesktopPortraitWidth,
@@ -71,42 +70,37 @@ export default function AspectImage({
     const tabletAndBelow = useMediaQuery('(max-width: 1024px)')
 
     return tabletAndBelow ? (
-        <div style={aspectRatioValuesMobile}>
-            <Image
-                src={imageProps.src}
-                loader={imageProps.loader}
+        <div style={{ ...aspectRatioValuesMobile, position: 'relative' }}>
+            <DynamicImage
+                image={image}
                 alt={alt}
+                width={responsiveImageWidth}
                 sizes={sizes}
                 fill={fill}
                 priority={priority}
-                style={{
-                    objectFit: 'cover',
-                    objectPosition: 'top'
-                }}
+                mode="cover"
+                position="top"
             />
         </div>
     ) : (
         <Modal open={open} onOpenChange={setOpen}>
             <Modal.Button className={css({ cursor: 'pointer' })}>
-                <div style={aspectRatioValuesDesktop}>
-                    <Image
-                        src={imageProps.src}
-                        loader={imageProps.loader}
+                <div style={{ ...aspectRatioValuesDesktop, position: 'relative' }}>
+                    <DynamicImage
+                        image={image}
                         alt={alt}
-                        width={width}
+                        width={width || responsiveImageWidth}
                         height={height}
                         sizes={sizes}
                         fill={fill}
                         priority={priority}
-                        style={{
-                            objectFit: `${mode}`,
-                            objectPosition: 'top'
-                        }}
+                        mode={mode}
+                        position="top"
                     />
                 </div>
             </Modal.Button>
             <Modal.Content>
-                <ZoomImage image={image} ratio={ratioMultiplier} open={open} setOpen={setOpen} />
+                <ZoomImage image={image} alt={alt} ratio={ratioMultiplier} open={open} setOpen={setOpen} />
             </Modal.Content>
         </Modal>
     )

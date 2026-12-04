@@ -1,78 +1,89 @@
-/* eslint-disable */
-import type { SystemStyleObject } from './system-types'
+import type { DistributiveOmit, Pretty, SystemStyleObject } from './system';
 
-type Pretty<T> = T extends infer U ? { [K in keyof U]: U[K] } : never
+export type RecipeVariantProps<T> = T extends (props?: infer Props) => unknown ? Props : never
 
-type StringToBoolean<T> = T extends 'true' | 'false' ? boolean : T
+export type RecipeVariant<T> = Required<NonNullable<RecipeVariantProps<T>>>
 
-export type RecipeVariantRecord = Record<any, Record<any, SystemStyleObject>>
+export type RecipeVariantMap<Variant extends object> = {
+  [K in keyof Variant]-?: Array<Exclude<Variant[K], undefined>>
+}
 
-export type RecipeSelection<T extends RecipeVariantRecord> = keyof any extends keyof T
-  ? {}
-  : {
-      [K in keyof T]?: StringToBoolean<keyof T[K]>
-    }
-
-export type RecipeVariantFn<T extends RecipeVariantRecord> = (props?: RecipeSelection<T>) => string
-
-export type RecipeVariantProps<T extends RecipeVariantFn<RecipeVariantRecord>> = Pretty<Parameters<T>[0]>
-
-type RecipeVariantMap<T extends RecipeVariantRecord> = {
+export type RecipeConfigVariantMap<T> = {
   [K in keyof T]: Array<keyof T[K]>
 }
 
-export type RecipeRuntimeFn<T extends RecipeVariantRecord> = RecipeVariantFn<T> & {
-  __type: RecipeSelection<T>
-  variantKeys: (keyof T)[]
-  variantMap: RecipeVariantMap<T>
-  resolve: (props: RecipeSelection<T>) => SystemStyleObject
-  config: RecipeConfig<T>
-  splitVariantProps<Props extends RecipeSelection<T>>(props: Props): [RecipeSelection<T>, Pretty<Omit<Props, keyof T>>]
+export interface RecipeRuntimeFn<Props extends object = object, Map extends object = object, Raw = SystemStyleObject> {
+  (props?: Props): string
+  __type: Props
+  variantMap: Map
+  variantKeys: Array<keyof Props>
+  raw: (props?: Props) => Raw
+  splitVariantProps<T extends Props & Record<string, any>>(props: T): [Props, Pretty<DistributiveOmit<T, keyof Props>>]
+  getVariantProps: (props?: Props) => Props
+  merge(recipe: RecipeRuntimeFn): RecipeRuntimeFn
 }
 
-export type RecipeCompoundSelection<T extends RecipeVariantRecord> = {
-  [K in keyof T]?: StringToBoolean<keyof T[K]> | Array<StringToBoolean<keyof T[K]>>
+export type ConfigRecipeRuntimeFn<Props extends object = object, Map extends object = object> = RecipeRuntimeFn<Props, Map, Props>
+
+export type SlotRecord<Slot extends string, Value> = Partial<Record<Slot, Value>>
+
+export interface SlotRecipeRuntimeFn<Slot extends string, Props extends object = object, Map extends object = object, Raw = Record<Slot, SystemStyleObject>> {
+  (props?: Props): Record<Slot, string>
+  __type: Props
+  __slot: Slot
+  variantMap: Map
+  variantKeys: Array<keyof Props>
+  raw: (props?: Props) => Raw
+  splitVariantProps<T extends Props & Record<string, any>>(props: T): [Props, Pretty<DistributiveOmit<T, keyof Props>>]
+  getVariantProps: (props?: Props) => Props
 }
 
-export type RecipeCompoundVariant<T extends RecipeVariantRecord> = RecipeCompoundSelection<T> & {
-  css: SystemStyleObject
+export type ConfigSlotRecipeRuntimeFn<Slot extends string, Props extends object = object, Map extends object = object> = SlotRecipeRuntimeFn<Slot, Props, Map, Props>
+
+export type StringToBoolean<T> = T extends 'true' | 'false' ? boolean : T
+
+export type RecipeVariantRecord = Record<string, Record<string, SystemStyleObject>>
+
+export type RecipeSelection<T extends RecipeVariantRecord> = string extends keyof T
+  ? {}
+  : {
+      [K in keyof T]?: StringToBoolean<keyof T[K]> | undefined
+    }
+
+export type RecipeCompoundSelection<T> = {
+  [K in keyof T]?: StringToBoolean<keyof T[K]> | Array<StringToBoolean<keyof T[K]>> | undefined
 }
 
-export type RecipeDefinition<T extends RecipeVariantRecord> = {
-  /**
-   * The base styles of the recipe.
-   */
+export interface RecipeDefinition<T extends RecipeVariantRecord = RecipeVariantRecord> {
   base?: SystemStyleObject
-  /**
-   * The multi-variant styles of the recipe.
-   */
-  variants?: T | RecipeVariantRecord
-  /**
-   * The default variants of the recipe.
-   */
+  variants?: T
   defaultVariants?: RecipeSelection<T>
-  /**
-   * The styles to apply when a combination of variants is selected.
-   */
-  compoundVariants?: Array<RecipeCompoundVariant<T>>
+  compoundVariants?: Array<RecipeCompoundSelection<T> & { css: SystemStyleObject }>
 }
 
-export type RecipeCreatorFn = <T extends RecipeVariantRecord>(config: RecipeDefinition<T>) => RecipeRuntimeFn<T>
+export interface RecipeCreatorFn {
+  <T extends RecipeVariantRecord>(config: RecipeDefinition<T>): CvaRuntimeFn<T>
+}
 
-export type RecipeConfig<T extends RecipeVariantRecord = RecipeVariantRecord> = RecipeDefinition<T> & {
-  /**
-   * The name of the recipe.
-   */
-  className: string
-  /**
-   * The description of the recipe. This will be used in the JSDoc comment.
-   */
-  description?: string
-  /**
-   * The jsx elements to track for this recipe. Can be string or Regexp.
-   *
-   * @default capitalize(recipe.name)
-   * @example ['Button', 'Link', /Button$/]
-   */
-  jsx?: Array<string | RegExp>
+export interface CvaRuntimeFn<T extends RecipeVariantRecord> extends RecipeRuntimeFn<RecipeSelection<T>, RecipeConfigVariantMap<T>> {
+  config: RecipeDefinition<T>
+}
+
+export type SlotRecipeVariantRecord<Slot extends string> = Record<string, Record<string, SlotRecord<Slot, SystemStyleObject>>>
+
+export interface SlotRecipeDefinition<Slot extends string = string, T extends SlotRecipeVariantRecord<Slot> = SlotRecipeVariantRecord<Slot>> {
+  className?: string
+  slots: readonly Slot[]
+  base?: SlotRecord<Slot, SystemStyleObject>
+  variants?: T
+  defaultVariants?: RecipeSelection<T>
+  compoundVariants?: Array<RecipeCompoundSelection<T> & { css: SlotRecord<Slot, SystemStyleObject> }>
+}
+
+export interface SlotRecipeCreatorFn {
+  <Slot extends string, T extends SlotRecipeVariantRecord<Slot>>(config: SlotRecipeDefinition<Slot, T>): SvaRuntimeFn<Slot, T>
+}
+
+export interface SvaRuntimeFn<Slot extends string, T extends SlotRecipeVariantRecord<Slot>> extends SlotRecipeRuntimeFn<Slot, RecipeSelection<T>, RecipeConfigVariantMap<T>> {
+  config: SlotRecipeDefinition<Slot, T>
 }

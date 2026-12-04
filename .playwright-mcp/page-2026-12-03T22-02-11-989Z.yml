@@ -1,0 +1,118 @@
+- generic [ref=e1]:
+  - generic [ref=e16]:
+    - banner [ref=e17]:
+      - link [ref=e18] [cursor=pointer]:
+        - /url: /
+        - heading "Home" [level=2] [ref=e19]
+    - main [ref=e20]:
+      - generic [ref=e26]:
+        - generic [ref=e27]:
+          - heading "2026" [level=3] [ref=e28]
+          - link [ref=e29] [cursor=pointer]:
+            - /url: /the-unicorn-crosses-a-stream-cartoon
+            - listitem [ref=e30]:
+              - heading "The Unicorn Crosses a Stream Cartoon" [level=2] [ref=e31]
+        - generic [ref=e32]:
+          - heading "2024" [level=3] [ref=e33]
+          - link [ref=e34] [cursor=pointer]:
+            - /url: /the-unicorn-surrenders-to-the-maiden-cartoon
+            - listitem [ref=e35]:
+              - heading "The Unicorn Surrenders to the Maiden Cartoon" [level=2] [ref=e36]
+          - link [ref=e37] [cursor=pointer]:
+            - /url: /the-hunters-enter-the-woods-cartoon
+            - listitem [ref=e38]:
+              - heading "The Hunters Enter the Woods Cartoon" [level=2] [ref=e39]
+        - generic [ref=e40]:
+          - heading "2023" [level=3] [ref=e41]
+          - link [ref=e42] [cursor=pointer]:
+            - /url: /the-unicorn-is-killed-and-brought-to-the-castle-cartoon
+            - listitem [ref=e43]:
+              - heading "The Unicorn is Killed and Brought to the Castle Cartoon" [level=2] [ref=e44]
+        - generic [ref=e45]:
+          - heading "2021" [level=3] [ref=e46]
+          - link [ref=e47] [cursor=pointer]:
+            - /url: /the-island
+            - listitem [ref=e48]:
+              - heading "The Island" [level=2] [ref=e49]
+          - link [ref=e50] [cursor=pointer]:
+            - /url: /sated-soldier-sated-peasant-sated-scribe
+            - listitem [ref=e51]:
+              - heading "Sated Soldier, Sated Peasant, Sated Scribe" [level=2] [ref=e52]
+          - link [ref=e53] [cursor=pointer]:
+            - /url: /i-won-t-scatter-your-sorrow-to-the-heartless-sea
+            - listitem [ref=e54]:
+              - heading "I Won’t Scatter Your Sorrow To The Heartless Sea" [level=2] [ref=e55]
+        - generic [ref=e56]:
+          - heading "2020" [level=3] [ref=e57]
+          - link [ref=e58] [cursor=pointer]:
+            - /url: /transmissions-episode-1
+            - listitem [ref=e59]:
+              - heading "Transmissions" [level=2] [ref=e60]
+        - generic [ref=e61]:
+          - heading "2019" [level=3] [ref=e62]
+          - link [ref=e63] [cursor=pointer]:
+            - /url: /knotworm
+            - listitem [ref=e64]:
+              - heading "Knotworm" [level=2] [ref=e65]
+          - link [ref=e66] [cursor=pointer]:
+            - /url: /plague-doctor
+            - listitem [ref=e67]:
+              - heading "Plague Doctor" [level=2] [ref=e68]
+        - generic [ref=e69]:
+          - heading "2018" [level=3] [ref=e70]
+          - link [ref=e71] [cursor=pointer]:
+            - /url: /cosmopolis-1-5-enlarged-intelligence
+            - listitem [ref=e72]:
+              - 'heading "Cosmopolis #1.5: Enlarged Intelligence" [level=2] [ref=e73]'
+          - link [ref=e74] [cursor=pointer]:
+            - /url: /orbital-debris
+            - listitem [ref=e75]:
+              - heading "Orbital Debris" [level=2] [ref=e76]
+          - link [ref=e77] [cursor=pointer]:
+            - /url: /integrated-mystery-house
+            - listitem [ref=e78]:
+              - heading "Integrated Mystery House" [level=2] [ref=e79]
+        - generic [ref=e80]:
+          - heading "2017" [level=3] [ref=e81]
+          - link [ref=e82] [cursor=pointer]:
+            - /url: /kapton-cadaverine
+            - listitem [ref=e83]:
+              - heading "Kapton Cadaverine" [level=2] [ref=e84]
+        - generic [ref=e85]:
+          - heading "2016" [level=3] [ref=e86]
+          - link [ref=e87] [cursor=pointer]:
+            - /url: /predator-bleached-versace
+            - listitem [ref=e88]:
+              - heading "Predator Bleached Versace" [level=2] [ref=e89]
+          - link [ref=e90] [cursor=pointer]:
+            - /url: /eurocopter-ec135
+            - listitem [ref=e91]:
+              - heading "EUROCOPTER EC135" [level=2] [ref=e92]
+        - generic [ref=e93]:
+          - heading "2015" [level=3] [ref=e94]
+          - link [ref=e95] [cursor=pointer]:
+            - /url: /four-fold
+            - listitem [ref=e96]:
+              - heading "FOUR FOLD" [level=2] [ref=e97]
+          - link [ref=e98] [cursor=pointer]:
+            - /url: /untitled-puke-performance
+            - listitem [ref=e99]:
+              - heading "Untitled (puke performance)" [level=2] [ref=e100]
+        - generic [ref=e101]:
+          - heading "2013" [level=3] [ref=e102]
+          - link [ref=e103] [cursor=pointer]:
+            - /url: /mop
+            - listitem [ref=e104]:
+              - heading "Mop" [level=2] [ref=e105]
+  - navigation [ref=e5]:
+    - generic [ref=e6]:
+      - link [active] [ref=e7] [cursor=pointer]:
+        - /url: /work
+        - heading "Work" [level=2] [ref=e8]
+      - link [ref=e9] [cursor=pointer]:
+        - /url: /cv
+        - heading "CV" [level=2] [ref=e10]
+      - link [ref=e11] [cursor=pointer]:
+        - /url: /contact
+        - heading "Contact" [level=2] [ref=e12]
+  - alert [ref=e13]

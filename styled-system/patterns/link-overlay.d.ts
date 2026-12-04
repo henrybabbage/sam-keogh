@@ -1,20 +1,17 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { SystemStyleObject } from '../types/system';
 
-export type LinkOverlayProperties = {
-   
-}
+export interface LinkOverlayProperties {}
 
+type LinkOverlayRestStyles = Omit<SystemStyleObject, keyof LinkOverlayProperties>
 
-type LinkOverlayOptions = LinkOverlayProperties & Omit<SystemStyleObject, keyof LinkOverlayProperties >
+interface LinkOverlayStyles extends LinkOverlayProperties, LinkOverlayRestStyles {}
 
 interface LinkOverlayPatternFn {
-  (options?: LinkOverlayOptions): string
-  raw: (options: LinkOverlayOptions) => LinkOverlayOptions
+  (styles?: LinkOverlayStyles): string
+  raw: (styles?: LinkOverlayStyles) => SystemStyleObject
+  propKeys: Array<keyof LinkOverlayProperties>
 }
 
+export declare function linkOverlayRaw(styles?: LinkOverlayStyles): SystemStyleObject;
 
 export declare const linkOverlay: LinkOverlayPatternFn;

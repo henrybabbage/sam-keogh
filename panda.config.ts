@@ -10,7 +10,7 @@ export default defineConfig({
     // Files to exclude
     exclude: [],
 
-    // presets: [themePreset()],
+    presets: ['@pandacss/preset-base', '@pandacss/preset-panda'],
 
     // outExtension: 'js',
 
@@ -51,8 +51,8 @@ export default defineConfig({
                     landscapeW: { type: 'string' },
                     portraitH: { type: 'string' }
                 },
-                transform(props: { ratio: number, landscapeW: string, portraitH: string }) {
-                    const { ratio, landscapeW, portraitH } = props
+                transform(props) {
+                    const { ratio, landscapeW, portraitH } = props as { ratio: number; landscapeW: string; portraitH: string }
                     const landscape = ratio < 1
                     const landscapeWidth = landscapeW
                     const portraitHeight = portraitH
@@ -76,8 +76,8 @@ export default defineConfig({
                 },
                 // disallow the `overflow` property (in TypeScript)
                 blocklist: ['overflow'],
-                transform(props: { direction: 'horizontal' | 'vertical'; hideScrollbar: boolean }) {
-                    const { direction, hideScrollbar, ...rest } = props
+                transform(props) {
+                    const { direction, hideScrollbar, ...rest } = props as { direction: 'horizontal' | 'vertical'; hideScrollbar: boolean }
                     return {
                         overflow: 'auto',
                         height: direction === 'horizontal' ? '100%' : 'auto',
