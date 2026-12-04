@@ -1,20 +1,20 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { TokenValue } from '../types/tokens';
+import type { ConditionalValue, SystemStyleObject } from '../types/system';
 
-export type SpacerProperties = {
-   size?: ConditionalValue<Tokens["spacing"]>
+export interface SpacerProperties {
+  size?: ConditionalValue<TokenValue<"spacing">>
 }
 
+type SpacerRestStyles = Omit<SystemStyleObject, keyof SpacerProperties>
 
-type SpacerOptions = SpacerProperties & Omit<SystemStyleObject, keyof SpacerProperties >
+interface SpacerStyles extends SpacerProperties, SpacerRestStyles {}
 
 interface SpacerPatternFn {
-  (options?: SpacerOptions): string
-  raw: (options: SpacerOptions) => SpacerOptions
+  (styles?: SpacerStyles): string
+  raw: (styles?: SpacerStyles) => SystemStyleObject
+  propKeys: Array<keyof SpacerProperties>
 }
 
+export declare function spacerRaw(styles?: SpacerStyles): SystemStyleObject;
 
 export declare const spacer: SpacerPatternFn;

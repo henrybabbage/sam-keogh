@@ -210,7 +210,7 @@ export default function ExhibitionPage({ data }: ExhibitionPagePayload) {
                                         bg: 'background'
                                     })}
                                 >
-                                    <AspectImage image={image} alt={image.alt} priority={false} fill={true} mode="contain" sizes="100vw" />
+                                    <AspectImage image={image} alt={image.alt} priority={false} fill={true} mode="contain" />
                                     <figcaption className={css({ my: 4 })}>
                                         <h3 className={css({ fontFamily: 'simula', fontStyle: 'normal' })}>{image?.caption}</h3>
                                     </figcaption>

@@ -1,20 +1,17 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { SystemStyleObject } from '../types/system';
 
-export type BoxProperties = {
-   
-}
+export interface BoxProperties {}
 
+type BoxRestStyles = Omit<SystemStyleObject, keyof BoxProperties>
 
-type BoxOptions = BoxProperties & Omit<SystemStyleObject, keyof BoxProperties >
+interface BoxStyles extends BoxProperties, BoxRestStyles {}
 
 interface BoxPatternFn {
-  (options?: BoxOptions): string
-  raw: (options: BoxOptions) => BoxOptions
+  (styles?: BoxStyles): string
+  raw: (styles?: BoxStyles) => SystemStyleObject
+  propKeys: Array<keyof BoxProperties>
 }
 
+export declare function boxRaw(styles?: BoxStyles): SystemStyleObject;
 
 export declare const box: BoxPatternFn;

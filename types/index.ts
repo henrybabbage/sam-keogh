@@ -91,8 +91,8 @@ export type UpcomingProps = {
 export type HomePagePayload = {
     _id: string
     _type: string
-    desktopHero: Image
-    mobileHero: Image
+    desktopHero: HeroProps
+    mobileHero: HeroProps
     link?: ExhibitionProps
 }
 

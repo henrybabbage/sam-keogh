@@ -1,0 +1,101 @@
+- generic [active] [ref=f2e1]:
+  - main [ref=f2e2]:
+    - link [ref=f2e3] [cursor=pointer]:
+      - /url: /work
+      - heading "Back" [level=2] [ref=f2e4]
+    - generic [ref=f2e7]:
+      - heading "The Unicorn is Killed and Brought to the Castle Cartoon" [level=3] [ref=f2e9]
+      - heading "Primary, Nottingham" [level=3] [ref=f2e10]
+      - heading "07 Jul — 02 Sep 2023" [level=3] [ref=f2e11]
+    - generic [ref=f2e13]:
+      - generic [ref=f2e14]:
+        - generic [ref=f2e15]:
+          - img "Artwork by Sam Keogh" [ref=f2e17]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e18]:
+          - img "Artwork by Sam Keogh" [ref=f2e20]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e21]:
+          - img "Artwork by Sam Keogh" [ref=f2e23]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e24]:
+          - img "Artwork by Sam Keogh" [ref=f2e26]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e27]:
+          - img "Artwork by Sam Keogh" [ref=f2e29]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e30]:
+          - img "Artwork by Sam Keogh" [ref=f2e32]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e33]:
+          - img "Artwork by Sam Keogh" [ref=f2e35]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e36]:
+          - img "Artwork by Sam Keogh" [ref=f2e38]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e39]:
+          - img "Artwork by Sam Keogh" [ref=f2e41]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e42]:
+          - img "Artwork by Sam Keogh" [ref=f2e44]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e45]:
+          - img "Artwork by Sam Keogh" [ref=f2e47]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e48]:
+          - img "Artwork by Sam Keogh" [ref=f2e50]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e51]:
+          - img "Artwork by Sam Keogh" [ref=f2e53]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e54]:
+          - img "Artwork by Sam Keogh" [ref=f2e56]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e57]:
+          - img "Artwork by Sam Keogh" [ref=f2e59]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e60]:
+          - img "Artwork by Sam Keogh" [ref=f2e62]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e63]:
+          - img "Artwork by Sam Keogh" [ref=f2e65]
+          - generic:
+            - heading [level=3]
+        - generic [ref=f2e66]:
+          - img "Artwork by Sam Keogh" [ref=f2e68]
+          - generic:
+            - heading [level=3]
+      - generic [ref=f2e72]:
+        - paragraph [ref=f2e73]: The Unicorn is Killed and Brought to the Castle Cartoon is an installation of large-scale figurative collage. These works on paper draw heavily from The Hunt of the Unicorn, a series of seven tapestries made in Flanders at the turn of the 16th century and now housed in The Met Cloisters, New York.
+        - paragraph [ref=f2e74]: Flemish tapestries from this period required vast wealth to produce and were commissioned by aristocrats or wealthy merchants to demonstrate their social standing. During the French revolution, many such artefacts were either iconoclastically destroyed or repurposed toward more useful ends. In this way, sections of The Hunt of the Unicorn tapestries were used to protect fruit trees and potatoes from frost or to keep horses warm in the winter months. The tapestries’ surfaces are pockmarked by areas of damage and repair – a material index of these political events, each a fraying, tearing and patching up of Europe’s historical narrative.
+        - paragraph [ref=f2e75]: The rarefied world depicted in the tapestries is re-made as a series of cartoons, or 1:1 scale working drawings made to produce a tapestry. Here, the fantastic scene of the killing of a unicorn is invaded by a cast of monstrous entities. These characters are Frankensteined together with limbs, heads, faces and personal effects from a wide array of sources; some are plucked from pre-modern paintings, others from algorithmically targeted advertising on social media and still more from present day ‘fantasy’ franchises such as The Lord of the Rings or the Dark Souls video games. Many hold scissors or craft knives, suggesting that they have cut and pasted themselves together before cutting and pasting themselves into the world of the tapestries. Limbs are multiplied and entangled, and faces are made up from folded, torn, and recomposed layers of background and foreground. It’s difficult to tell where distinct bodies begin and end, or whether they are destroying or building the world they inhabit.
+        - paragraph [ref=f2e76]: During the exhibition the installation was used to stage two performances. These live interventions brought the works’ disparate voices into a dialogue which described and rewrote the history of the original tapestries.
+        - paragraph [ref=f2e77]: The exhibition was accompanied by a publication with newly commissioned writing by Joseph Buckley, Francis Jones, and Adrian Rifkin.
+  - navigation [ref=f2e78]:
+    - generic [ref=f2e79]:
+      - link [ref=f2e80] [cursor=pointer]:
+        - /url: /work
+        - heading "Work" [level=2] [ref=f2e81]
+      - link [ref=f2e82] [cursor=pointer]:
+        - /url: /cv
+        - heading "CV" [level=2] [ref=f2e83]
+      - link [ref=f2e84] [cursor=pointer]:
+        - /url: /contact
+        - heading "Contact" [level=2] [ref=f2e85]
+  - alert [ref=f2e86]
