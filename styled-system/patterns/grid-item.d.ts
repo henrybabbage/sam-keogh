@@ -1,25 +1,24 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { ConditionalValue, SystemStyleObject } from '../types/system';
 
-export type GridItemProperties = {
-   colSpan?: ConditionalValue<number>
-	rowSpan?: ConditionalValue<number>
-	colStart?: ConditionalValue<number>
-	rowStart?: ConditionalValue<number>
-	colEnd?: ConditionalValue<number>
-	rowEnd?: ConditionalValue<number>
+export interface GridItemProperties {
+  colEnd?: ConditionalValue<number>
+  colSpan?: ConditionalValue<number>
+  colStart?: ConditionalValue<number>
+  rowEnd?: ConditionalValue<number>
+  rowSpan?: ConditionalValue<number>
+  rowStart?: ConditionalValue<number>
 }
 
+type GridItemRestStyles = Omit<SystemStyleObject, keyof GridItemProperties>
 
-type GridItemOptions = GridItemProperties & Omit<SystemStyleObject, keyof GridItemProperties >
+interface GridItemStyles extends GridItemProperties, GridItemRestStyles {}
 
 interface GridItemPatternFn {
-  (options?: GridItemOptions): string
-  raw: (options: GridItemOptions) => GridItemOptions
+  (styles?: GridItemStyles): string
+  raw: (styles?: GridItemStyles) => SystemStyleObject
+  propKeys: Array<keyof GridItemProperties>
 }
 
+export declare function gridItemRaw(styles?: GridItemStyles): SystemStyleObject;
 
 export declare const gridItem: GridItemPatternFn;

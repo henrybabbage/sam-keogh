@@ -8,7 +8,7 @@ import { simplerColorInput } from 'sanity-plugin-simpler-color-input'
 import { deskTool } from 'sanity/desk'
 import { pageStructure, singletonPlugin } from './sanity/plugins/settings'
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
-import { theme as sanityTheme } from 'https://themer.sanity.build/api/hues?primary=0026f5&positive=00cc00;400&caution=ffee0d;300'
+import { theme as sanityTheme } from './sanity/studio-theme.mjs'
 import { apiVersion, dataset, projectId } from './sanity/env'
 import { schema } from './sanity/schema'
 import bio from './sanity/schemas/singletons/bio'

@@ -3,7 +3,7 @@
 import { css } from '@/styled-system/css'
 import { VideoProps } from '@/types'
 import dynamic from 'next/dynamic'
-const ReactPlayer = dynamic(() => import('react-player/vimeo'), { ssr: false })
+const ReactPlayer = dynamic(() => import('react-player'), { ssr: false })
 
 export default function VimeoPlayer(props: VideoProps) {
     const { url, title } = props
@@ -17,11 +17,9 @@ export default function VimeoPlayer(props: VideoProps) {
                 controls
                 playing={false}
                 muted
-                url={url}
-                config={{
-                    title: title,
-                }}
-                playsinline
+                src={url}
+                title={title}
+                playsInline
             />
         </div>
     )

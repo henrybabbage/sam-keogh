@@ -1,22 +1,22 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { TokenValue } from '../types/tokens';
+import type { ConditionalValue, SystemProperties, SystemStyleObject } from '../types/system';
 
-export type DividerProperties = {
-   orientation?: ConditionalValue<"horizontal" | "vertical">
-	thickness?: ConditionalValue<Tokens["sizes"] | Properties["borderWidth"]>
-	color?: ConditionalValue<Tokens["colors"] | Properties["borderColor"]>
+export interface DividerProperties {
+  color?: ConditionalValue<TokenValue<"colors"> | SystemProperties["borderColor"]>
+  orientation?: ConditionalValue<"horizontal" | "vertical">
+  thickness?: ConditionalValue<TokenValue<"sizes"> | SystemProperties["borderWidth"]>
 }
 
+type DividerRestStyles = Omit<SystemStyleObject, keyof DividerProperties>
 
-type DividerOptions = DividerProperties & Omit<SystemStyleObject, keyof DividerProperties >
+interface DividerStyles extends DividerProperties, DividerRestStyles {}
 
 interface DividerPatternFn {
-  (options?: DividerOptions): string
-  raw: (options: DividerOptions) => DividerOptions
+  (styles?: DividerStyles): string
+  raw: (styles?: DividerStyles) => SystemStyleObject
+  propKeys: Array<keyof DividerProperties>
 }
 
+export declare function dividerRaw(styles?: DividerStyles): SystemStyleObject;
 
 export declare const divider: DividerPatternFn;

@@ -1,24 +1,23 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { SystemProperties, SystemStyleObject } from '../types/system';
 
-export type WrapProperties = {
-   gap?: PropertyValue<'gap'>
-	rowGap?: PropertyValue<'gap'>
-	columnGap?: PropertyValue<'gap'>
-	align?: PropertyValue<'alignItems'>
-	justify?: PropertyValue<'justifyContent'>
+export interface WrapProperties {
+  align?: SystemProperties["alignItems"]
+  columnGap?: SystemProperties["gap"]
+  gap?: SystemProperties["gap"]
+  justify?: SystemProperties["justifyContent"]
+  rowGap?: SystemProperties["gap"]
 }
 
+type WrapRestStyles = Omit<SystemStyleObject, keyof WrapProperties>
 
-type WrapOptions = WrapProperties & Omit<SystemStyleObject, keyof WrapProperties >
+interface WrapStyles extends WrapProperties, WrapRestStyles {}
 
 interface WrapPatternFn {
-  (options?: WrapOptions): string
-  raw: (options: WrapOptions) => WrapOptions
+  (styles?: WrapStyles): string
+  raw: (styles?: WrapStyles) => SystemStyleObject
+  propKeys: Array<keyof WrapProperties>
 }
 
+export declare function wrapRaw(styles?: WrapStyles): SystemStyleObject;
 
 export declare const wrap: WrapPatternFn;

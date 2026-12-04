@@ -1,24 +1,24 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { TokenValue } from '../types/tokens';
+import type { ConditionalValue, SystemProperties, SystemStyleObject } from '../types/system';
 
-export type GridProperties = {
-   gap?: PropertyValue<'gap'>
-	columnGap?: PropertyValue<'gap'>
-	rowGap?: PropertyValue<'gap'>
-	columns?: ConditionalValue<number>
-	minChildWidth?: ConditionalValue<Tokens["sizes"] | Properties["width"]>
+export interface GridProperties {
+  columnGap?: SystemProperties["gap"]
+  columns?: ConditionalValue<number>
+  gap?: SystemProperties["gap"]
+  minChildWidth?: ConditionalValue<TokenValue<"sizes"> | SystemProperties["width"]>
+  rowGap?: SystemProperties["gap"]
 }
 
+type GridRestStyles = Omit<SystemStyleObject, keyof GridProperties>
 
-type GridOptions = GridProperties & Omit<SystemStyleObject, keyof GridProperties >
+interface GridStyles extends GridProperties, GridRestStyles {}
 
 interface GridPatternFn {
-  (options?: GridOptions): string
-  raw: (options: GridOptions) => GridOptions
+  (styles?: GridStyles): string
+  raw: (styles?: GridStyles) => SystemStyleObject
+  propKeys: Array<keyof GridProperties>
 }
 
+export declare function gridRaw(styles?: GridStyles): SystemStyleObject;
 
 export declare const grid: GridPatternFn;

@@ -1,0 +1,127 @@
+- generic [active] [ref=e1]:
+  - main [ref=e2]:
+    - link [ref=e3] [cursor=pointer]:
+      - /url: /work
+      - heading "Back" [level=2] [ref=e4]
+    - generic [ref=e6]:
+      - generic [ref=e7]:
+        - heading "The Unicorn is Killed and Brought to the Castle Cartoon" [level=3] [ref=e9]
+        - heading "Primary, Nottingham" [level=3] [ref=e10]
+        - heading "07 Jul — 02 Sep 2023" [level=3] [ref=e11]
+      - generic [ref=e12]:
+        - button [ref=e13] [cursor=pointer]:
+          - heading "Images" [level=3] [ref=e14]
+        - button [ref=e15] [cursor=pointer]:
+          - heading "Video" [level=3] [ref=e16]
+        - button [ref=e17] [cursor=pointer]:
+          - heading "Text" [level=3] [ref=e18]
+    - generic [ref=e20]:
+      - generic [ref=e21]:
+        - generic [ref=e22]:
+          - button [ref=e23] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e25]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e26]:
+          - button [ref=e27] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e29]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e30]:
+          - button [ref=e31] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e33]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e34]:
+          - button [ref=e35] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e37]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e38]:
+          - button [ref=e39] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e41]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e42]:
+          - button [ref=e43] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e45]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e46]:
+          - button [ref=e47] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e49]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e50]:
+          - button [ref=e51] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e53]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e54]:
+          - button [ref=e55] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e57]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e58]:
+          - button [ref=e59] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e61]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e62]:
+          - button [ref=e63] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e65]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e66]:
+          - button [ref=e67] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e69]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e70]:
+          - button [ref=e71] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e73]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e74]:
+          - button [ref=e75] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e77]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e78]:
+          - button [ref=e79] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e81]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e82]:
+          - button [ref=e83] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e85]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e86]:
+          - button [ref=e87] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e89]
+          - generic:
+            - heading [level=3]
+        - generic [ref=e90]:
+          - button [ref=e91] [cursor=pointer]:
+            - img "Artwork by Sam Keogh" [ref=e93]
+          - generic:
+            - heading [level=3]
+      - generic [ref=e97]:
+        - paragraph [ref=e98]: The Unicorn is Killed and Brought to the Castle Cartoon is an installation of large-scale figurative collage. These works on paper draw heavily from The Hunt of the Unicorn, a series of seven tapestries made in Flanders at the turn of the 16th century and now housed in The Met Cloisters, New York.
+        - paragraph [ref=e99]: Flemish tapestries from this period required vast wealth to produce and were commissioned by aristocrats or wealthy merchants to demonstrate their social standing. During the French revolution, many such artefacts were either iconoclastically destroyed or repurposed toward more useful ends. In this way, sections of The Hunt of the Unicorn tapestries were used to protect fruit trees and potatoes from frost or to keep horses warm in the winter months. The tapestries’ surfaces are pockmarked by areas of damage and repair – a material index of these political events, each a fraying, tearing and patching up of Europe’s historical narrative.
+        - paragraph [ref=e100]: The rarefied world depicted in the tapestries is re-made as a series of cartoons, or 1:1 scale working drawings made to produce a tapestry. Here, the fantastic scene of the killing of a unicorn is invaded by a cast of monstrous entities. These characters are Frankensteined together with limbs, heads, faces and personal effects from a wide array of sources; some are plucked from pre-modern paintings, others from algorithmically targeted advertising on social media and still more from present day ‘fantasy’ franchises such as The Lord of the Rings or the Dark Souls video games. Many hold scissors or craft knives, suggesting that they have cut and pasted themselves together before cutting and pasting themselves into the world of the tapestries. Limbs are multiplied and entangled, and faces are made up from folded, torn, and recomposed layers of background and foreground. It’s difficult to tell where distinct bodies begin and end, or whether they are destroying or building the world they inhabit.
+        - paragraph [ref=e101]: During the exhibition the installation was used to stage two performances. These live interventions brought the works’ disparate voices into a dialogue which described and rewrote the history of the original tapestries.
+        - paragraph [ref=e102]: The exhibition was accompanied by a publication with newly commissioned writing by Joseph Buckley, Francis Jones, and Adrian Rifkin.
+  - navigation [ref=e103]:
+    - generic [ref=e104]:
+      - link [ref=e105] [cursor=pointer]:
+        - /url: /work
+        - heading "Work" [level=2] [ref=e106]
+      - link [ref=e107] [cursor=pointer]:
+        - /url: /cv
+        - heading "CV" [level=2] [ref=e108]
+      - link [ref=e109] [cursor=pointer]:
+        - /url: /contact
+        - heading "Contact" [level=2] [ref=e110]
+  - alert [ref=e111]

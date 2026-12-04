@@ -1,21 +1,20 @@
-/* eslint-disable */
-import type { SystemStyleObject, ConditionalValue } from '../types'
-import type { PropertyValue } from '../types/prop-type'
-import type { Properties } from '../types/csstype'
-import type { Tokens } from '../tokens'
+import type { SystemProperties, SystemStyleObject } from '../types/system';
 
-export type VstackProperties = {
-   justify?: PropertyValue<'justifyContent'>
-	gap?: PropertyValue<'gap'>
+export interface VstackProperties {
+  gap?: SystemProperties["gap"]
+  justify?: SystemProperties["justifyContent"]
 }
 
+type VstackRestStyles = Omit<SystemStyleObject, keyof VstackProperties>
 
-type VstackOptions = VstackProperties & Omit<SystemStyleObject, keyof VstackProperties >
+interface VstackStyles extends VstackProperties, VstackRestStyles {}
 
 interface VstackPatternFn {
-  (options?: VstackOptions): string
-  raw: (options: VstackOptions) => VstackOptions
+  (styles?: VstackStyles): string
+  raw: (styles?: VstackStyles) => SystemStyleObject
+  propKeys: Array<keyof VstackProperties>
 }
 
+export declare function vstackRaw(styles?: VstackStyles): SystemStyleObject;
 
 export declare const vstack: VstackPatternFn;
