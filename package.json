@@ -34,7 +34,7 @@
     "sanity-plugin-simpler-color-input": "^4.1.0",
     "server-only": "^0.0.1",
     "styled-components": "^6.1.15",
-    "zustand": "^4.4.1"
+    "zustand": "^5.1.0"
   },
   "devDependencies": {
     "@pandacss/dev": "^2.6.0",
