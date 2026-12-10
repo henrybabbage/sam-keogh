@@ -2,8 +2,11 @@
 const nextConfig = {
     reactStrictMode: true,
     images: {
-        domains: ['i.vimeocdn.com', 'player.vimeo.com', 'cdn.sanity.io'],
-        remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io' }]
+        remotePatterns: [
+            { protocol: 'https', hostname: 'i.vimeocdn.com' },
+            { protocol: 'https', hostname: 'player.vimeo.com' },
+            { protocol: 'https', hostname: 'cdn.sanity.io' }
+        ]
     },
     env: {
         NEXT_PUBLIC_SANITY_DATASET: process.env.NEXT_PUBLIC_SANITY_DATASET,
