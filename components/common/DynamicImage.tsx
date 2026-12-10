@@ -1,5 +1,6 @@
 import { SanityImage } from 'sanity-image'
 import type { CSSProperties } from 'react'
+import { dataset, projectId } from '@/sanity/env'
 
 export type SanityImageValue = {
     id?: string
@@ -30,8 +31,8 @@ export function DynamicPictureSource({ image, media, width = 2400, height, sizes
         <SanityImage
             as="source"
             media={media}
-            projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}
-            dataset={process.env.NEXT_PUBLIC_SANITY_DATASET}
+            projectId={projectId}
+            dataset={dataset}
             id={id}
             width={width}
             height={height || undefined}
@@ -63,8 +64,8 @@ export function DynamicImage({ image, alt, width = 2400, height, sizes = '100vw'
 
     return (
         <SanityImage
-            projectId={process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}
-            dataset={process.env.NEXT_PUBLIC_SANITY_DATASET}
+            projectId={projectId}
+            dataset={dataset}
             id={id}
             alt={alt ?? image?.alt ?? ''}
             width={width || 2400}
