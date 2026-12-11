@@ -1,6 +1,7 @@
 import { SanityImage } from 'sanity-image'
 import type { CSSProperties } from 'react'
 import { dataset, projectId } from '@/sanity/env'
+import RevealedImage, { type ImageReveal } from './RevealedImage'
 
 export type SanityImageValue = {
     id?: string
@@ -55,15 +56,31 @@ type Props = {
     mode?: 'contain' | 'cover'
     position?: 'top' | 'center' | 'bottom'
     className?: string
+    reveal?: ImageReveal
     style?: CSSProperties
 }
 
-export function DynamicImage({ image, alt, width = 2400, height, sizes = '100vw', priority = false, fill = false, mode = 'contain', position = 'center', className, style }: Props) {
+export function DynamicImage({
+    image,
+    alt,
+    width = 2400,
+    height,
+    sizes = '100vw',
+    priority = false,
+    fill = false,
+    mode = 'contain',
+    position = 'center',
+    className,
+    style,
+    reveal
+}: Props) {
     const id = getImageId(image)
     if (!id) return null
 
     return (
         <SanityImage
+            key={JSON.stringify([id, image?.crop, image?.hotspot, width, height, mode, reveal])}
+            {...(reveal ? { as: RevealedImage, reveal } : {})}
             projectId={projectId}
             dataset={dataset}
             id={id}
@@ -77,7 +94,11 @@ export function DynamicImage({ image, alt, width = 2400, height, sizes = '100vw'
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
             className={className}
-            style={{ ...(fill ? { position: 'absolute', inset: 0, width: '100%', height: '100%' } : {}), ...(!className ? { objectFit: mode, objectPosition: position } : {}), ...style }}
+            style={{
+                ...(fill ? { position: 'absolute', inset: 0, width: '100%', height: '100%' } : {}),
+                ...(!className ? { objectFit: mode, objectPosition: position } : {}),
+                ...style
+            }}
         />
     )
 }

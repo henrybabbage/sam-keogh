@@ -1,4 +1,5 @@
 import { DynamicImage, type SanityImageValue } from './DynamicImage'
+import type { ImageReveal } from './RevealedImage'
 
 export type ImageBoxProps = {
     image: SanityImageValue
@@ -10,6 +11,7 @@ export type ImageBoxProps = {
     fill?: boolean
     mode?: 'contain' | 'cover'
     position?: 'top' | 'center' | 'bottom'
+    reveal?: ImageReveal
     className?: string
 }
 

@@ -7,6 +7,7 @@ import { useMediaQuery } from '@/utils/useMediaQuery'
 import { useState } from 'react'
 import Modal from './Modal'
 import ZoomImage from './ZoomImage'
+import type { ImageReveal } from './RevealedImage'
 
 const LANDSCAPE_WIDTH_DESKTOP = '66vw'
 const PORTRAIT_HEIGHT_DESKTOP = '90vh'
@@ -21,19 +22,11 @@ export type ImageBoxProps = {
     priority: boolean
     fill: boolean
     mode: 'contain' | 'cover'
+    reveal?: ImageReveal
 }
 
-export default function AspectImage({
-    image,
-    alt = '',
-    width = 0,
-    height = 0,
-    priority = false,
-    fill = false,
-    mode = 'contain'
-}: ImageBoxProps) {
+export default function AspectImage({ image, alt = '', width = 0, height = 0, priority = false, fill = false, mode = 'contain', reveal }: ImageBoxProps) {
     const [open, setOpen] = useState(false)
-
 
     const ratioMultiplier = 1 / image.aspectRatio
     const landscape = ratioMultiplier < 1
@@ -72,6 +65,7 @@ export default function AspectImage({
     return tabletAndBelow ? (
         <div style={{ ...aspectRatioValuesMobile, position: 'relative' }}>
             <DynamicImage
+                reveal={reveal}
                 image={image}
                 alt={alt}
                 width={responsiveImageWidth}
@@ -87,6 +81,7 @@ export default function AspectImage({
             <Modal.Button className={css({ cursor: 'pointer' })}>
                 <div style={{ ...aspectRatioValuesDesktop, position: 'relative' }}>
                     <DynamicImage
+                        reveal={reveal}
                         image={image}
                         alt={alt}
                         width={width || responsiveImageWidth}

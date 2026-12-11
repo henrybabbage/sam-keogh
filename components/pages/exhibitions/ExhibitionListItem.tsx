@@ -2,7 +2,7 @@
 
 import { css } from '@/styled-system/css'
 import type { ExhibitionProps } from '@/types'
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { useExhibitionStore } from '../../../app/(website)/store'
 
 export type ListItemProps = {
@@ -17,6 +17,13 @@ export default function ExhibitionListItem(props: ListItemProps) {
     const setSelectedExhibition = useExhibitionStore((state) => state.setSelectedExhibition)
     const hoverTimeoutRef = useRef<NodeJS.Timeout | null>(null)
 
+    useEffect(
+        () => () => {
+            if (hoverTimeoutRef.current) clearTimeout(hoverTimeoutRef.current)
+        },
+        []
+    )
+
     const handleHover = useCallback(() => {
         hoverTimeoutRef.current = setTimeout(() => {
             setSelectedExhibition(exhibition._id)
@@ -28,19 +35,24 @@ export default function ExhibitionListItem(props: ListItemProps) {
             clearTimeout(hoverTimeoutRef.current)
             hoverTimeoutRef.current = null
         }
-        setSelectedExhibition(null)
-    }, [setSelectedExhibition])
+    }, [])
 
     return (
         <li
             onMouseEnter={handleHover}
             onMouseLeave={handleUnhover}
             className={css({
-                transform: 'translateX(0)',
-                transition: 'transform 0.15s cubic-bezier(0.33, 1, 0.68, 1)',
-                willChange: 'transform',
-                _hover: {
-                    transform: 'translateX(20px)'
+                py: { base: '1', lg: '2' },
+                '&:hover > h2': {
+                    textDecorationLine: 'underline',
+                    textUnderlineOffset: '4px',
+                    textDecorationThickness: '2px',
+                    color: 'hover'
+                },
+                '&:active > h2': { color: 'active' },
+                '@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)': {
+                    '& > h2': { transition: 'transform 150ms cubic-bezier(0.23, 1, 0.32, 1)' },
+                    '&:hover > h2': { transform: 'translateX(20px)' }
                 }
             })}
         >
@@ -51,8 +63,7 @@ export default function ExhibitionListItem(props: ListItemProps) {
                     fontWeight: '400',
                     textTransform: 'uppercase',
                     fontSize: { base: 'sm', lg: 'lg' },
-                    _hover: { textDecorationLine: 'underline', textUnderlineOffset: '4px', textDecorationThickness: '2px', color: 'hover' },
-                    _active: { color: 'active' }
+                    transform: 'translateX(0)'
                 })}
             >
                 {exhibition?.title}
