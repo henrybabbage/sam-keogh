@@ -6,6 +6,7 @@ import type { ExhibitionProps, ExhibitionsPagePayload } from '@/types'
 import Link from 'next/link'
 import ExhibitionListItem from './ExhibitionListItem'
 import ExhibitionPreview from './ExhibitionPreview'
+import ExhibitionList from './ExhibitionList'
 
 export default function ExhibitionsPage(props: ExhibitionsPagePayload) {
     const { exhibitions = [] } = props || {}
@@ -55,7 +56,7 @@ export default function ExhibitionsPage(props: ExhibitionsPagePayload) {
                     ></header>
                     <div className={flex({ gap: '8', h: 'fit-content', mb: '7vh', pr: '8', pb: '14vh' })}>
                         <div className={flex({ flexDirection: 'column', gap: '4' })}>
-                            <section className={flex({ flexDirection: 'column', gap: { base: '2', lg: '4' } })}>
+                            <ExhibitionList className={flex({ flexDirection: 'column', gap: { base: '2', lg: '4' } })}>
                                 {Object.entries(sortedExhibitions)
                                     .reverse()
                                     .map(([year, exhibitions]) => (
@@ -63,20 +64,22 @@ export default function ExhibitionsPage(props: ExhibitionsPagePayload) {
                                             <h3 className={css({ fontFamily: 'neueMontreal', fontSize: { base: 'sm', lg: 'lg' }, fontWeight: '700' })}>
                                                 {year}
                                             </h3>
-                                            {exhibitions.map((exhibition: ExhibitionProps) => {
-                                                const href = resolveHref(exhibition._type, exhibition.slug)
-                                                if (!href) {
-                                                    return null
-                                                }
-                                                return (
-                                                    <Link key={exhibition._id} href={href}>
-                                                        <ExhibitionListItem exhibition={exhibition} />
-                                                    </Link>
-                                                )
-                                            })}
+                                            <div className={flex({ flexDirection: 'column', my: { base: '-1', lg: '-2' } })}>
+                                                {exhibitions.map((exhibition: ExhibitionProps) => {
+                                                    const href = resolveHref(exhibition._type, exhibition.slug)
+                                                    if (!href) {
+                                                        return null
+                                                    }
+                                                    return (
+                                                        <Link key={exhibition._id} href={href}>
+                                                            <ExhibitionListItem exhibition={exhibition} />
+                                                        </Link>
+                                                    )
+                                                })}
+                                            </div>
                                         </div>
                                     ))}
-                            </section>
+                            </ExhibitionList>
                         </div>
                     </div>
                 </div>
