@@ -4,7 +4,7 @@ import { css } from '@/styled-system/css'
 import { DynamicImage } from './DynamicImage'
 import { FigureProps } from '@/types'
 import { useMediaQuery } from '@/utils/useMediaQuery'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Modal from './Modal'
 import ZoomImage from './ZoomImage'
 import type { ImageReveal } from './RevealedImage'
@@ -27,6 +27,17 @@ export type ImageBoxProps = {
 
 export default function AspectImage({ image, alt = '', width = 0, height = 0, priority = false, fill = false, mode = 'contain', reveal }: ImageBoxProps) {
     const [open, setOpen] = useState(false)
+    const [preview, setPreview] = useState<string>()
+    const imageRef = useRef<HTMLDivElement>(null)
+
+    function handleOpenChange(nextOpen: boolean) {
+        if (nextOpen) {
+            const loadedImage = imageRef.current?.querySelector('img')
+            // Reuse the browser's loaded source, including its selected srcSet candidate.
+            setPreview(loadedImage?.complete && loadedImage.naturalWidth ? loadedImage.currentSrc : undefined)
+        }
+        setOpen(nextOpen)
+    }
 
     const ratioMultiplier = 1 / image.aspectRatio
     const landscape = ratioMultiplier < 1
@@ -77,9 +88,9 @@ export default function AspectImage({ image, alt = '', width = 0, height = 0, pr
             />
         </div>
     ) : (
-        <Modal open={open} onOpenChange={setOpen}>
+        <Modal open={open} onOpenChange={handleOpenChange}>
             <Modal.Button className={css({ cursor: 'pointer' })}>
-                <div style={{ ...aspectRatioValuesDesktop, position: 'relative' }}>
+                <div ref={imageRef} style={{ ...aspectRatioValuesDesktop, position: 'relative' }}>
                     <DynamicImage
                         reveal={reveal}
                         image={image}
@@ -95,7 +106,7 @@ export default function AspectImage({ image, alt = '', width = 0, height = 0, pr
                 </div>
             </Modal.Button>
             <Modal.Content>
-                <ZoomImage image={image} alt={alt} ratio={ratioMultiplier} open={open} setOpen={setOpen} />
+                <ZoomImage image={image} alt={alt} preview={preview} ratio={ratioMultiplier} open={open} setOpen={setOpen} />
             </Modal.Content>
         </Modal>
     )

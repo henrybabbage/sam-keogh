@@ -58,6 +58,7 @@ type Props = {
     className?: string
     reveal?: ImageReveal
     style?: CSSProperties
+    preview?: string
 }
 
 export function DynamicImage({
@@ -72,7 +73,8 @@ export function DynamicImage({
     position = 'center',
     className,
     style,
-    reveal
+    reveal,
+    preview
 }: Props) {
     const id = getImageId(image)
     if (!id) return null
@@ -91,6 +93,7 @@ export function DynamicImage({
             crop={image?.crop}
             hotspot={image?.hotspot}
             sizes={sizes}
+            preview={preview}
             loading={priority ? 'eager' : 'lazy'}
             fetchPriority={priority ? 'high' : 'auto'}
             className={className}
