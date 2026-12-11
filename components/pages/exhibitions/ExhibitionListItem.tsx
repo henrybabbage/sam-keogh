@@ -51,7 +51,7 @@ export default function ExhibitionListItem(props: ListItemProps) {
                 },
                 '&:active > h2': { color: 'active' },
                 '@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)': {
-                    '& > h2': { transition: 'transform 150ms cubic-bezier(0.23, 1, 0.32, 1)' },
+                    '& > h2': { transition: 'transform 200ms cubic-bezier(0.4, 0, 0.2, 1)' },
                     '&:hover > h2': { transform: 'translateX(20px)' }
                 }
             })}

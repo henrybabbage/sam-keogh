@@ -111,3 +111,7 @@ User requested slowing near the end. Replaced the initial ease-in-out candidate 
 Ported to a clean branch from development at 62bf9c2. Preserve development's responsive picture hero, environment defaults, and gallery image sizes. This supersedes references above to the old uncommitted migration baseline. Hover refinements also include contiguous padded hit areas, retaining the selected preview until another row is selected or the entire list is exited, and timer cleanup.
 
 Final delivery checks: production build including TypeScript passed; full lint passed with one existing unused-directive warning. Production browser checks confirm desktop/mobile hero reveal, stationary Work row and 20px child movement, retained preview during selection, and gallery/text centre alignment. Checks ran with Node 26.3.1; the project declares Node 22.x. No dependency or lockfile changes were included.
+
+### Manual QA adjustment — softer start
+
+The user found the ease-out start too sudden. Final hover transition is now `transform 200ms cubic-bezier(0.4, 0, 0.2, 1)` in both directions: zero initial and final slope for gradual acceleration and deceleration. This supersedes earlier 150ms ease-out values. Travel remains 20px; hit areas and preview continuity are unchanged.
