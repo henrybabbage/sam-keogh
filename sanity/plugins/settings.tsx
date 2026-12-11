@@ -4,7 +4,7 @@
  */
 
 import { type DocumentDefinition } from 'sanity'
-import { type StructureResolver } from 'sanity/desk'
+import { type StructureResolver } from 'sanity/structure'
 
 import artist from '../schemas/documents/artist'
 import category from '../schemas/documents/category'

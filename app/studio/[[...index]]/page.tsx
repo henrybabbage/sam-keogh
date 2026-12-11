@@ -1,4 +1,5 @@
 import Studio from './Studio'
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 
 export const dynamic = 'force-static'
@@ -9,5 +10,5 @@ export const metadata: Metadata = {
 }
 
 export default function StudioPage() {
-	return <Studio />
+	return <Suspense fallback={null}><Studio /></Suspense>
 }
