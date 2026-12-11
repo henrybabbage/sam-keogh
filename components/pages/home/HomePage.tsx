@@ -5,8 +5,6 @@ import { DynamicPictureSource } from '@/components/common/DynamicImage'
 import { css } from '@/styled-system/css'
 import { flex } from '@/styled-system/patterns'
 import { HomePagePayload } from '@/types'
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
 
 export type HomePageProps = {
     data: HomePagePayload | null
@@ -17,12 +15,8 @@ export default function HomePage({ data }: HomePageProps) {
     const { desktopHero, mobileHero } = data ?? {}
     const heroImage = desktopHero ?? mobileHero
 
-    const ref = useRef(null)
-    const isInView = useInView(ref)
-
     return (
         <main
-            ref={ref}
             className={flex({
                 justifyContent: 'center',
                 px: { base: '12px', lg: '40px' },
@@ -34,15 +28,7 @@ export default function HomePage({ data }: HomePageProps) {
             })}
         >
             {heroImage && (
-                <motion.section
-                    initial={{ opacity: 0 }}
-                    animate={{
-                        opacity: isInView ? 1 : 0,
-                        transition: {
-                            duration: 1,
-                            ease: 'easeInOut'
-                        }
-                    }}
+                <section
                     className={css({
                         position: 'relative',
                         height: '80vh',
@@ -52,26 +38,21 @@ export default function HomePage({ data }: HomePageProps) {
                 >
                     <picture className={css({ display: 'block', height: '100%', position: 'relative', width: '100%' })}>
                         {mobileHero && (
-                            <DynamicPictureSource
-                                image={mobileHero}
-                                media='(max-width: 767px)'
-                                width={1600}
-                                mode='contain'
-                                sizes='calc(100vw - 24px)'
-                            />
+                            <DynamicPictureSource image={mobileHero} media="(max-width: 767px)" width={1600} mode="contain" sizes="calc(100vw - 24px)" />
                         )}
                         <NextImage
+                            reveal="load"
                             image={heroImage}
                             alt={desktopHero?.alt ?? mobileHero?.alt}
                             priority
                             fill
-                            mode='cover'
-                            position='top'
-                            sizes='(min-width: 768px) calc(100vw - 80px), calc(100vw - 24px)'
+                            mode="cover"
+                            position="top"
+                            sizes="(min-width: 768px) calc(100vw - 80px), calc(100vw - 24px)"
                             className={css({ objectFit: { base: 'contain', md: 'cover' }, objectPosition: { base: 'center', md: 'top' } })}
                         />
                     </picture>
-                </motion.section>
+                </section>
             )}
         </main>
     )
