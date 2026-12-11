@@ -6,6 +6,7 @@ export type ZoomModalProps = {
     ratio: number
     open: boolean
     setOpen: (open: boolean) => void
+    preview?: string
 }
 
 export default function ZoomImage({
@@ -13,15 +14,14 @@ export default function ZoomImage({
     alt = '',
     sizes = '100vw',
     priority = true,
-    fill = true,
     mode = 'contain',
     setOpen,
-    ratio
+    preview
 }: ImageBoxProps & ZoomModalProps) {
     return (
         <div
             onClick={() => setOpen(false)}
-            style={{ width: '100vw', height: `calc(100vw * ${ratio})` }}
+            style={{ width: '100%' }}
             className={css({
                 position: 'relative',
                 overflowY: 'auto'
@@ -31,10 +31,12 @@ export default function ZoomImage({
                 image={image}
                 alt={alt}
                 sizes={sizes}
-                fill={fill}
+                fill={false}
                 priority={priority}
                 mode={mode}
                 position="top"
+                preview={preview}
+                style={{ display: 'block', width: '100%', height: 'auto' }}
             />
         </div>
     )

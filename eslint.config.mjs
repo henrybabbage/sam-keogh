@@ -14,5 +14,5 @@ export default defineConfig([
             'react-hooks/exhaustive-deps': 'warn'
         }
     },
-    globalIgnores(['.next/**', 'styled-system/**', 'dist/**', 'sanity/studio-theme.mjs'])
+    globalIgnores(['.next/**', 'styled-system/**', 'dist/**', 'sam-keogh/**', 'sanity/studio-theme.mjs'])
 ])
