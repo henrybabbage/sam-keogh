@@ -20,7 +20,7 @@
     "@sanity/icons": "^3.8.0",
     "@sanity/vision": "^6.27.0",
     "clsx": "^2.0.0",
-    "date-fns": "^2.30.0",
+    "date-fns": "^4.4.0",
     "eslint-plugin-react-hooks": "^5.0.0-canary-7118f5dd7-20230705",
     "framer-motion": "^14.14.0",
     "media-icons": "^0.10.0",
