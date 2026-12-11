@@ -54,9 +54,20 @@ These plans target commit `e8bff3c` **plus the existing uncommitted migration**.
 | [010](010-baseline-next-migration.md) | Capture the migration baseline | P1 | S | — | DONE |
 | [011](011-fix-studio-build.md) | Restore the embedded Studio production build | P1 | M | 010 | DONE |
 | [012](012-verify-sanity-images.md) | Validate responsive Sanity image migration | P1 | M | 010, 011 | DONE |
-| [013](013-remediate-dependency-audit.md) | Resolve high-severity dependency findings | P1 | M | 010; coordinate with 011 | BLOCKED (tar 8 incompatible with Sanity skills parent range) |
-| [014](014-verify-migration-release.md) | Verify the coordinated migration | P1 | M | 010–013 | BLOCKED (Plan 013 unresolved) |
+| [013](013-remediate-dependency-audit.md) | Resolve high-severity dependency findings | P1 | M | 010; coordinate with 011 | DONE (compatible fixes applied; remaining tar advisories documented as upstream-blocked) |
+| [014](014-verify-migration-release.md) | Verify the coordinated migration | P1 | M | 010–013 | DONE (2026-12-10; audit findings remain documented in 013) |
 
 Plans 002 and 003 describe a Next 14 baseline and require reconciliation before execution. Plan 006 overlaps image verification and its Next Image assumptions are stale. Plan 008's proposed removal of DynamicImage and sanity-image is stale: the uncommitted migration now uses them. Do not execute those assumptions without re-auditing. The new plans do not supersede the independently urgent credential plan 001.
 
 The npm audit paths are CLI/build dependencies; production request reachability has not been established. Panda 2 migration is not assumed to be necessary for Next 16 and requires a separate compatibility decision after a stable baseline.
+
+## Animation refinement (2026-12-11)
+
+Selected from the improve-animations audit and the user's feedback on Work hover easing. Target: `e8bff3c` plus the current uncommitted migration. Plan 015 can execute independently; coordinate with 004 if both are active because they concern the Work list/preview experience. Existing migration constraints above still apply.
+
+| Plan | Title | Priority | Effort | Depends on | Status |
+|---|---|---|---|---|---|
+| [015](015-refine-work-hover-easing.md) | Refine Work list hover easing | P2 | S | — | DONE (implemented and browser-checked) |
+| [016](016-quicken-image-reveals.md) | Quicken landing and Work image reveals | P2 | M | — | DONE (implemented and browser-checked) |
+
+015 and 016 are independent; recommended review order is hover easing, then image reveals. Coordinate 016 with 009 and 012 because they touch gallery/image boundaries; preserve the current migrated Sanity image implementation.

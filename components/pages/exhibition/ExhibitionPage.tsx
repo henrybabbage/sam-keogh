@@ -194,27 +194,22 @@ export default function ExhibitionPage({ data }: ExhibitionPagePayload) {
                     {imageGallery && imageGallery.length > 0 && (
                         <section ref={images} className={css({ position: 'relative', w: '100%' })}>
                             {imageGallery.map((image, key) => (
-                                <motion.div
-                                    initial="hidden"
-                                    whileInView="visible"
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 1, ease: 'easeInOut' }}
-                                    variants={{
-                                        visible: { opacity: 1 },
-                                        hidden: { opacity: 0 }
-                                    }}
+                                <div
                                     key={key}
                                     className={css({
                                         position: 'relative',
+                                        display: 'flex',
+                                        flexDirection: 'column',
+                                        alignItems: 'center',
                                         w: '100%',
                                         bg: 'background'
                                     })}
                                 >
-                                    <AspectImage image={image} alt={image.alt} priority={false} fill={true} mode="contain" />
-                                    <figcaption className={css({ my: 4 })}>
+                                    <AspectImage reveal="scroll" image={image} alt={image.alt} priority={false} fill={true} mode="contain" />
+                                    <figcaption className={css({ my: 4, w: '100%' })}>
                                         <h3 className={css({ fontFamily: 'simula', fontStyle: 'normal' })}>{image?.caption}</h3>
                                     </figcaption>
-                                </motion.div>
+                                </div>
                             ))}
                         </section>
                     )}
