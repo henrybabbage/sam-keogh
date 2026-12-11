@@ -3,9 +3,9 @@
  */
 
 import { visionTool } from '@sanity/vision'
+import { colorInput } from '@sanity/color-input'
 import { defineConfig } from 'sanity'
-import { simplerColorInput } from 'sanity-plugin-simpler-color-input'
-import { deskTool } from 'sanity/desk'
+import { structureTool } from 'sanity/structure'
 import { pageStructure, singletonPlugin } from './sanity/plugins/settings'
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
 import { theme as sanityTheme } from './sanity/studio-theme.mjs'
@@ -37,7 +37,7 @@ export default defineConfig({
         templates: (templates) => templates.filter(({ schemaType }) => !singletonTypes.has(schemaType))
     },
     plugins: [
-        deskTool({
+        structureTool({
             structure: pageStructure([home, bio, theme, settings, contact])
         }),
         // Configures the global "new document" button, and document actions, to suit the Settings document singleton
@@ -45,7 +45,7 @@ export default defineConfig({
         // Vision is a tool that lets you query your content with GROQ in the studio
         // https://www.sanity.io/docs/the-vision-plugin
         visionTool({ defaultApiVersion: apiVersion }),
-        simplerColorInput()
+        colorInput()
     ],
     document: {
         // For singleton types, filter out actions that are not explicitly included

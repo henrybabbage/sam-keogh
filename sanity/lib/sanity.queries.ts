@@ -107,8 +107,8 @@ export const themeQuery = groq`
     *[_type == "theme"][0]{
         typefaceSerif,
         typefaceSansSerif,
-        backgroundColor,
-        fontColor,
+        "backgroundColor": {"value": coalesce(backgroundColorPicker.hex, backgroundColor.value)},
+        "fontColor": {"value": coalesce(fontColorPicker.hex, fontColor.value)},
     }
 `
 

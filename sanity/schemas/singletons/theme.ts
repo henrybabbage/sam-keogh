@@ -15,30 +15,35 @@ export default defineType({
         }),
         defineField({
             name: 'backgroundColor',
+            type: 'object',
+            hidden: true,
+            fields: [{ name: 'label', type: 'string' }, { name: 'value', type: 'string' }]
+        }),
+        defineField({
+            name: 'backgroundColorPicker',
             title: 'Background color',
-            type: 'simplerColor',
+            description: 'Leave empty to retain the previously saved background color.',
+            type: 'color',
             options: {
-                colorList: [
-                    { label: 'Light', value: '#ffffff' },
-                    { label: 'Dark', value: '#1E1E1E' },
-                    { label: 'Financial Times', value: '#FFF1E5' },
-                    { label: 'Custom...', value: 'custom' }
-                ]
-            },
-            validation: (rule) => rule.warning().required().error('Color must be set for the website background color')
+                disableAlpha: true,
+                colorList: ['#ffffff', '#1E1E1E', '#FFF1E5']
+            }
         }),
         defineField({
             name: 'fontColor',
+            type: 'object',
+            hidden: true,
+            fields: [{ name: 'label', type: 'string' }, { name: 'value', type: 'string' }]
+        }),
+        defineField({
+            name: 'fontColorPicker',
             title: 'Font color',
-            type: 'simplerColor',
+            description: 'Leave empty to retain the previously saved font color.',
+            type: 'color',
             options: {
-                colorList: [
-                    { label: 'Light', value: '#ffffff' },
-                    { label: 'Dark', value: '#222222' },
-                    { label: 'Custom...', value: 'custom' }
-                ]
-            },
-            validation: (rule) => rule.warning().required().error('Color must be set for the website background color')
+                disableAlpha: true,
+                colorList: ['#ffffff', '#222222']
+            }
         }),
         defineField({
             name: 'typefaceSerif',
